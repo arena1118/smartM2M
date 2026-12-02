@@ -429,12 +429,14 @@ export function PrototypeOne({
   supportingCopy,
   designRevision = false,
   heavierExpertiseWheel = false,
+  heroBackground,
 }: {
   variant?: 1 | 2 | 3 | 4;
   copyVariant?: 1 | 2 | 3 | 4;
   supportingCopy?: [string, string];
   designRevision?: boolean;
   heavierExpertiseWheel?: boolean;
+  heroBackground?: string;
 }) {
   const expertiseWheelThreshold = heavierExpertiseWheel ? 75 : 48;
   const expertiseWheelResetMs = heavierExpertiseWheel ? 250 : 180;
@@ -868,9 +870,9 @@ export function PrototypeOne({
         <div className={styles.heroBackdrop} aria-hidden="true">
           <img
             src={
-              variant === 3
+              heroBackground ?? (variant === 3
                 ? "/assets/sian-c/hero-background.webp"
-                : "/assets/sian-b/hero-background.webp"
+                : "/assets/sian-b/hero-background.webp")
             }
             alt=""
           />
