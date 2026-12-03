@@ -8,5 +8,14 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <PrototypeOne variant={2} copyVariant={1} designRevision heavierExpertiseWheel heroBackground="/assets/sian-b-revision/hero-background-20261202.png" />;
+  return (
+    <PrototypeOne
+      variant={2}
+      copyVariant={1}
+      designRevision
+      heavierExpertiseWheel
+      heroBackground="/assets/sian-b-revision/hero-background-20261202.png"
+      heroBackgroundVideo="/assets/sian-b-revision/hero_muted.mp4"
+    />
+  );
 }

@@ -430,6 +430,7 @@ export function PrototypeOne({
   designRevision = false,
   heavierExpertiseWheel = false,
   heroBackground,
+  heroBackgroundVideo,
 }: {
   variant?: 1 | 2 | 3 | 4;
   copyVariant?: 1 | 2 | 3 | 4;
@@ -437,8 +438,12 @@ export function PrototypeOne({
   designRevision?: boolean;
   heavierExpertiseWheel?: boolean;
   heroBackground?: string;
+  heroBackgroundVideo?: string;
 }) {
   const expertiseWheelThreshold = heavierExpertiseWheel ? 75 : 48;
+  const heroBackdropImage = heroBackground ?? (variant === 3
+    ? "/assets/sian-c/hero-background.webp"
+    : "/assets/sian-b/hero-background.webp");
   const expertiseWheelResetMs = heavierExpertiseWheel ? 250 : 180;
   const expertiseWheelCooldownMs = heavierExpertiseWheel ? 450 : 260;
   const heroImages = designRevision ? revisedHeroImages : defaultHeroImages;
@@ -867,15 +872,17 @@ export function PrototypeOne({
         </div>
       )}
       {(variant === 2 || variant === 3) && (
-        <div className={styles.heroBackdrop} aria-hidden="true">
-          <img
-            src={
-              heroBackground ?? (variant === 3
-                ? "/assets/sian-c/hero-background.webp"
-                : "/assets/sian-b/hero-background.webp")
-            }
-            alt=""
-          />
+        <div
+          className={heroBackgroundVideo ? `${styles.heroBackdrop} ${styles.heroBackdropWithVideo}` : styles.heroBackdrop}
+          aria-hidden="true"
+        >
+          {heroBackgroundVideo && !reducedMotion ? (
+            <video autoPlay muted loop playsInline poster={heroBackdropImage}>
+              <source src={heroBackgroundVideo} type="video/mp4" />
+            </video>
+          ) : (
+            <img src={heroBackdropImage} alt="" />
+          )}
           {variant === 2 && <img src="/assets/sian-b/hero-fade.png" alt="" />}
         </div>
       )}

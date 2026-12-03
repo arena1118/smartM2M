@@ -18,7 +18,8 @@
   background: #0e2742;
   pointer-events: none;
 }
-.heroBackdrop img:first-child {
+.heroBackdrop img:first-child,
+.heroBackdrop video:first-child {
   width: 100%;
   height: 960px;
   object-fit: cover;
@@ -1881,7 +1882,8 @@
   .variantTwo .heroBackdrop {
     height: max(720px, 46.875vw);
   }
-  .variantTwo .heroBackdrop img:first-child {
+  .variantTwo .heroBackdrop img:first-child,
+  .variantTwo .heroBackdrop video:first-child {
     height: 100%;
   }
 }
@@ -1904,6 +1906,9 @@
   }
   .variantTwo .heroBackdrop {
     height: 1000px;
+  }
+  .heroBackdropWithVideo > :first-child {
+    object-position: right center;
   }
   .variantTwo .sectionTitle {
     height: auto;
